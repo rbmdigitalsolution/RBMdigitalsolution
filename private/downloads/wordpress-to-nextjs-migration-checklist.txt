@@ -1,0 +1,47 @@
+WORDPRESS TO NEXT.JS MIGRATION CHECKLIST
+RBM Digital Solution
+https://rbmdigitalsolution.com
+contact@rbmdigitalsolution.com
+Logo: https://rbmdigitalsolution.com/images/rbm-logo-mark.png
+
+Use this one-page worksheet before and after a WordPress-to-Next.js rebuild. Do not launch until every indexable URL has a clear destination.
+
+1. URL INVENTORY
+[ ] Export all indexable URLs from the current sitemap.
+[ ] Crawl the live site and add pages missing from the sitemap.
+[ ] Record status code, title, meta description, and canonical for each URL.
+[ ] Mark high-value pages for post-launch checks.
+
+2. CONTENT DECISIONS
+[ ] Group URLs by template type.
+[ ] Find duplicate or thin pages before migration.
+[ ] Decide which pages will be kept, consolidated, redirected, or removed.
+[ ] Confirm who owns each content field and section.
+
+3. SEO METADATA
+[ ] Copy current title patterns and meta descriptions.
+[ ] Define canonical rules for every page type.
+[ ] Record structured data currently in use.
+[ ] Prepare Open Graph and Twitter images/text for priority pages.
+
+4. REDIRECT PLAN
+[ ] Map every changed URL to its exact destination.
+[ ] Use one-hop 301 redirects and avoid redirecting everything to the home page.
+[ ] Update internal links that point to old URLs.
+[ ] Test the redirect map in staging before launch.
+
+5. BUILD CHECKS
+[ ] Add canonical URLs, XML sitemap, and robots.txt.
+[ ] Confirm the new site is indexable.
+[ ] Test key templates on mobile and desktop.
+[ ] Check Core Web Vitals, forms, navigation, and search in preview.
+[ ] Confirm critical content is not client-side-only.
+
+6. LAUNCH AND AFTERCARE
+[ ] Submit the new sitemap after deployment.
+[ ] Inspect priority URLs in Search Console.
+[ ] Watch crawl errors and redirect chains.
+[ ] Compare indexed page counts after two weeks.
+[ ] Keep the redirect map for future troubleshooting.
+
+Do not launch while an indexable URL is unmapped, redirected to an unrelated page, or missing its metadata. A safe migration is mostly careful inventory work.

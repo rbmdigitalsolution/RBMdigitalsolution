@@ -1,0 +1,44 @@
+ERP PORTAL READINESS AUDIT
+RBM Digital Solution
+https://rbmdigitalsolution.com
+contact@rbmdigitalsolution.com
+Logo: https://rbmdigitalsolution.com/images/rbm-logo-mark.png
+
+Use this one-page worksheet before requesting portal development. The goal is to find the real workflow, owners, statuses, and exceptions before replacing spreadsheets and chat threads.
+
+1. CORE WORKFLOW
+[ ] Choose one recurring workflow to fix first.
+[ ] Write who starts it, who approves it, and who blocks it.
+[ ] Mark where work currently gets stuck.
+[ ] Write how status is communicated today.
+
+2. ROLES AND ACCESS
+[ ] List roles, not individual names.
+[ ] Define what each role can see and change.
+[ ] Name the administrator and any external users such as clients or partners.
+
+3. STATUSES AND EXCEPTIONS
+[ ] Write the normal status sequence.
+[ ] List common exceptions and who resolves them.
+[ ] Name required fields and attachments at each stage.
+[ ] Decide which changes need an audit trail.
+
+4. DATA AND SOURCE OF TRUTH
+[ ] List every spreadsheet or system involved.
+[ ] Mark the source of truth for each data type.
+[ ] Identify duplicate or conflicting records.
+[ ] Decide what will not be migrated and who maintains each data type after launch.
+
+5. SUCCESS MEASURE
+[ ] Choose one efficiency metric to improve first.
+[ ] Record the current baseline if available.
+[ ] Define what better looks like and when it will be checked.
+[ ] Set a review cadence for portal improvements.
+
+6. FIRST RELEASE SCOPE
+[ ] Confirm the first release has one workflow and a named owner.
+[ ] Remove steps that only exist because of the old tool.
+[ ] List who will test the workflow.
+[ ] Write what is explicitly out of scope.
+
+If roles, statuses, owners, or data ownership are still unclear, solve those before requesting portal development. A portal built on ambiguous rules becomes another spreadsheet with a login screen.

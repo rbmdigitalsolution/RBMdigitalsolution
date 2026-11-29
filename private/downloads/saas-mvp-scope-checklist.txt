@@ -1,0 +1,48 @@
+SAAS MVP SCOPE CHECKLIST
+RBM Digital Solution
+https://rbmdigitalsolution.com
+contact@rbmdigitalsolution.com
+Logo: https://rbmdigitalsolution.com/images/rbm-logo-mark.png
+
+Use this one-page worksheet before requesting a build quote. Aim for one clear answer per line. If a line is still vague, fix it before architecture or estimation.
+
+1. USER AND PROBLEM
+[ ] Who is the first user group?
+[ ] What exact problem do they have today?
+[ ] How is that problem handled now?
+[ ] What result would make the release worth it?
+
+2. CORE WORKFLOW
+[ ] Write the main workflow from start to finish in one sentence.
+[ ] Add a second workflow only if the first one depends on it.
+[ ] Mark each step as must-have, manual for now, or later.
+[ ] Write what is explicitly out of scope for version one.
+
+3. RISKS AND ASSUMPTIONS
+[ ] Name the riskiest user assumption.
+[ ] Name the riskiest workflow assumption.
+[ ] Name the riskiest data assumption.
+[ ] Write one signal that would prove or disprove each assumption.
+
+4. DATA AND ACCESS
+[ ] List the main data objects in version one.
+[ ] For each object, define who can create, read, update, and delete it.
+[ ] List approval or status states, if any.
+[ ] Mark any private or sensitive data that must be excluded.
+
+5. INTEGRATIONS AND LAUNCH
+[ ] List external services that are essential for version one.
+[ ] Mark integrations that can be replaced by manual input for now.
+[ ] Write what happens when an external service is slow or unavailable.
+[ ] Name the owner of credentials and access rotation.
+[ ] Set the smallest useful release date.
+[ ] Name who reviews working increments each week.
+[ ] Choose what will be measured after launch.
+
+6. READY TO BUILD
+[ ] The problem and first user group are clear.
+[ ] The must-have workflow is small enough to ship.
+[ ] The main technical risks are named.
+[ ] A one-page scope and out-of-scope list exist.
+
+If most boxes are checked, the idea is ready for architecture and estimation. If not, spend one working session filling the gaps before requesting a build quote.
