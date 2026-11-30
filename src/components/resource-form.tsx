@@ -30,6 +30,56 @@ const EMPTY_VALUES: ResourceValues = {
   region: "",
 };
 
+const DOWNLOAD_STORAGE_PREFIX = "rbm-resource-download:";
+
+type StoredDownload = {
+  url: string;
+  expiresAt: string;
+};
+
+function getDownloadStorageKey(slug: string) {
+  return `${DOWNLOAD_STORAGE_PREFIX}${slug}`;
+}
+
+function isStoredDownload(value: unknown): value is StoredDownload {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "url" in value &&
+    typeof value.url === "string" &&
+    value.url.startsWith("/api/resource-download?") &&
+    "expiresAt" in value &&
+    typeof value.expiresAt === "string" &&
+    !Number.isNaN(Date.parse(value.expiresAt))
+  );
+}
+
+function readStoredDownload(slug: string) {
+  try {
+    const key = getDownloadStorageKey(slug);
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return null;
+
+    const parsed: unknown = JSON.parse(raw);
+    if (!isStoredDownload(parsed) || Date.parse(parsed.expiresAt) <= Date.now()) {
+      window.localStorage.removeItem(key);
+      return null;
+    }
+
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function storeDownload(slug: string, download: StoredDownload) {
+  try {
+    window.localStorage.setItem(getDownloadStorageKey(slug), JSON.stringify(download));
+  } catch {
+    return;
+  }
+}
+
 export function ResourceForm({
   slug,
   title,
@@ -49,6 +99,18 @@ export function ResourceForm({
   React.useEffect(() => {
     startedAtRef.current = Date.now();
   }, []);
+
+  React.useEffect(() => {
+    const stored = readStoredDownload(slug);
+    if (!stored) return;
+
+    const timeout = window.setTimeout(() => {
+      setDownloadLink(stored.url);
+      setStatus("success");
+    }, 0);
+
+    return () => window.clearTimeout(timeout);
+  }, [slug]);
 
   const setField = (field: ResourceField, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -176,13 +238,20 @@ export function ResourceForm({
         !tokenData ||
         typeof tokenData !== "object" ||
         !("url" in tokenData) ||
-        typeof tokenData.url !== "string"
+        typeof tokenData.url !== "string" ||
+        !("expiresAt" in tokenData) ||
+        typeof tokenData.expiresAt !== "string" ||
+        Number.isNaN(Date.parse(tokenData.expiresAt))
       ) {
         setStatus("error");
         setMessage("We could not create the download link. Please try again.");
         return;
       }
 
+      storeDownload(slug, {
+        url: tokenData.url,
+        expiresAt: tokenData.expiresAt,
+      });
       setDownloadLink(tokenData.url);
       setValues(EMPTY_VALUES);
       setStatus("success");
