@@ -4,11 +4,11 @@ const isDev = process.env.NODE_ENV === "development";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  "img-src 'self' blob: data: https://www.google-analytics.com https://www.googletagmanager.com",
   "font-src 'self'",
-  `connect-src 'self' https://api.web3forms.com${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com${isDev ? " ws: wss:" : ""}`,
   "form-action 'self' https://api.web3forms.com",
   "object-src 'none'",
   "base-uri 'self'",
